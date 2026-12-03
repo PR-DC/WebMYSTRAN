@@ -280,7 +280,7 @@ Total patches: 205
 | `WEBMYSTRAN_PATCH_LINK9_L5_FORMATTED_READ` | `sources/MYSTRAN/Source/LK9/LINK9/LINK9.f90` | Read LINK5A/LINK5B displacement vectors using list-directed formatted I/O in LINK9. |
 | `WEBMYSTRAN_PATCH_LINK9_UNIT_INQUIRE_ANS_PCH` | `sources/MYSTRAN/Source/LK9/LINK9/LINK9.f90` | Use UNIT-based INQUIRE for ANS/PCH in LINK9 to avoid wasm FILE= string-descriptor traps before LINK9S. |
 | `WEBMYSTRAN_PATCH_LINK9_EARLY_STAGE_TRACE` | `sources/MYSTRAN/Source/LK9/LINK9/LINK9.f90` | Remove temporary LINK9 stage trace markers used during wasm crash triage. |
-| `WEBMYSTRAN_PATCH_LINK9_FORMATTED_STIME_REWIND_READS` | `sources/MYSTRAN/Source/LK9/LINK9/LINK9.f90` | Use list-directed STIME reads with NTERM guards in LINK9 and avoid INQUIRE calls that trap in wasm runtime. |
+| `WEBMYSTRAN_PATCH_LINK9_REUSE_STATIC_LOAD_MATRICES` | `sources/MYSTRAN/Source/LK9/LINK9/LINK9.f90` | Reuse the assembled G-set and S-set load matrices across output subcases. |
 | `WEBMYSTRAN_PATCH_LINK9_DISABLE_OP2_OUTPUT_FLAGS` | `sources/MYSTRAN/Source/LK9/LINK9/LINK9.f90` | Disable LINK9 OP2 result output flags on wasm and keep PRTF06 output flag wiring consistent. |
 | `WEBMYSTRAN_PATCH_LINK9_DISABLE_PCH_OUTPUT_FLAGS` | `sources/MYSTRAN/Source/LK9/LINK9/LINK9.f90` | Disable LINK9 PCH output path in wasm builds to bypass unstable PCH open/write runtime traps. |
 | `WEBMYSTRAN_PATCH_LINK9_F25_UNIT_INQUIRE_CLOSE` | `sources/MYSTRAN/Source/LK9/LINK9/LINK9.f90` | Skip late F25 close probe in LINK9 on wasm to avoid shutdown-time runtime faults. |

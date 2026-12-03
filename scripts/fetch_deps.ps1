@@ -129,11 +129,36 @@ function Sync-Repository {
 $mystranUrl = "https://github.com/MYSTRANsolver/MYSTRAN.git"
 $benchmarkUrl = "https://github.com/MYSTRANsolver/MYSTRAN_Benchmark.git"
 
-$resolvedMystranRef = Resolve-RepositoryRef -Name "Mystran" -Url $mystranUrl -RequestedRef $MystranRef
-$resolvedBenchmarkRef = Resolve-RepositoryRef -Name "Benchmark" -Url $benchmarkUrl -RequestedRef $BenchmarkRef
+function Initialize-Repository {
+    param(
+        [string]$Name,
+        [string]$Url,
+        [string]$RequestedRef
+    )
+    $repoDir = Join-Path $sourcesDir $Name
+    $gitDir = Join-Path $repoDir ".git"
+    $archive = Join-Path $sourcesDir "$Name.zip"
+    if (-not $Update -and [string]::IsNullOrWhiteSpace($RequestedRef)) {
+        if (-not (Test-Path -LiteralPath $repoDir) -and (Test-Path -LiteralPath $archive -PathType Leaf)) {
+            Write-Host ">> Restoring $Name from $Name.zip"
+            Expand-Archive -LiteralPath $archive -DestinationPath $sourcesDir
+            if (-not (Test-Path -LiteralPath $gitDir)) {
+                throw "$Name.zip does not contain a complete repository"
+            }
+        }
+        if (Test-Path -LiteralPath $gitDir) {
+            $revision = & git -C $repoDir rev-parse HEAD
+            if ($LASTEXITCODE -ne 0) { throw "Could not read $Name checkout revision" }
+            return $revision.Trim()
+        }
+    }
+    $ref = Resolve-RepositoryRef -Name $Name -Url $Url -RequestedRef $RequestedRef
+    Sync-Repository -Name $Name -Url $Url -Ref $ref | Out-Host
+    return $ref
+}
 
-Sync-Repository -Name "MYSTRAN" -Url $mystranUrl -Ref $resolvedMystranRef
-Sync-Repository -Name "MYSTRAN_Benchmark" -Url $benchmarkUrl -Ref $resolvedBenchmarkRef
+$resolvedMystranRef = Initialize-Repository -Name "MYSTRAN" -Url $mystranUrl -RequestedRef $MystranRef
+$resolvedBenchmarkRef = Initialize-Repository -Name "MYSTRAN_Benchmark" -Url $benchmarkUrl -RequestedRef $BenchmarkRef
 
 $mystranDir = Join-Path $sourcesDir "MYSTRAN"
 if ($env:OS -eq "Windows_NT") {
