@@ -799,7 +799,7 @@ ENDDATA
       ].join("\n")));
     const angleFirst = readPlyShear("$ELEMENT STRESSES", anglePlies, 1);
     const angleThird = readPlyShear("$ELEMENT STRESSES", anglePlies, 3);
-    // Interface ratios from the MSC flat_plate_composite force and ply stress results.
+    // Reference interface ratios from the flat plate laminate forces and ply stresses.
     const angleRatios = [1123.113 / 1470.636, 333.782 / 2025.463];
     if (angleThird.some((value, i) => !(Math.abs(value) > 1e-10) ||
         !(Math.abs(angleFirst[i] / value - angleRatios[i]) <= 2e-6))) {
