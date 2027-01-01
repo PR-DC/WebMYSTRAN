@@ -1,10 +1,13 @@
 {
   "name": "webmystran-wasm",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MYSTRAN WebAssembly build and wrapper.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/PR-DC/WebXFOIL"
+    "url": "git+https://github.com/PR-DC/WebMYSTRAN.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PR-DC/WebMYSTRAN/issues"
   },
   "homepage": "https://pr-dc.com",
   "author": "Milos Petrasinovic <mpetrasinovic@pr-dc.com>",
